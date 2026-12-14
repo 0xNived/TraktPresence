@@ -1,8 +1,12 @@
-# TraktPresence
+# TraktPresence — Trakt Discord Rich Presence for Vencord and Equicord
 
-Show the movie or episode you're watching on Trakt in your Discord activity. When nothing is playing, you can show your last watch for a while instead. Artwork, playback time, and links are optional.
+TraktPresence is a Vencord and Equicord user plugin that shows your Trakt movie or TV show activity on your Discord profile. It reads what you're watching from Trakt and displays it as a **Watching** Rich Presence activity.
 
-TraktPresence is a user plugin for Vencord and Equicord. You'll need a source checkout of either client to build it.
+- Shows the movie or TV episode you're watching, with season and episode details when available.
+- Adds a poster or backdrop, playback time, and links to Trakt, your profile, or your watchlist if you want them.
+- Can show your last watched movie, TV episode, or completed season when you're idle, then hide it after a time you choose.
+
+You'll need a source checkout of Vencord or Equicord to build the plugin.
 
 ## Install
 
@@ -37,5 +41,13 @@ Trakt's [Create an App guide](https://developer.trakt.tv/docs/create-an-app) has
 4. Turn on **Share on Discord** when you're ready for the activity to appear on your profile. Sharing starts off. You can use **Refresh** again to check immediately.
 
 While sharing is on, TraktPresence checks what you're watching every 30 seconds. It refreshes your recent watch history every 5 minutes, so a title you mark watched may not appear right away. The last-watched card hides after one hour by default; change that under **Appearance**. Artwork comes from MetaHub when the title has an IMDb ID.
+
+## A few common questions
+
+**Does it track movies and TV shows?** It reads your Trakt watching and watch history. It does not send plays or ratings back to Trakt.
+
+**Do I need a separate Discord RPC app?** No. The activity is published inside your Vencord or Equicord client, so keep that client open while sharing.
+
+**Does it work with BetterDiscord?** No. There is no BetterDiscord build.
 
 TraktPresence uses the Trakt API but is not endorsed or certified by Trakt.

@@ -384,9 +384,10 @@ export async function check(force = false) {
 
 export default definePlugin({
     name: "TraktPresence",
-    description: "Share what you're watching on Trakt through Discord Rich Presence.",
-    authors: [{ name: "0xNived", id: 0n }],
-    tags: ["Activity"],
+    description: "Show Trakt movies and TV shows in your Discord Rich Presence.",
+    authors: [{ name: "0xNived", id: 1493471581660512317n }],
+    tags: ["Activity", "Media"],
+    searchTerms: ["Trakt", "movie", "TV show", "series", "Rich Presence"],
     settings,
     patches: [{
         find: ".USER_PROFILE_ACTIVITY_BUTTONS)",
