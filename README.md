@@ -1,6 +1,8 @@
-# TraktPresence — Trakt Discord Rich Presence for Vencord and Equicord
+# TraktPresence
 
-TraktPresence is a Vencord and Equicord user plugin that shows your Trakt movie or TV show activity on your Discord profile. It reads what you're watching from Trakt and displays it as a **Watching** Rich Presence activity.
+Show the movies and shows you watch on Trakt in Discord.
+
+TraktPresence is a user plugin for Vencord and Equicord. It reads your Trakt activity and displays it on your Discord profile as a **Watching** activity.
 
 - Shows the movie or TV episode you're watching, with season and episode details when available.
 - Adds a poster or backdrop, playback time, and links to Trakt, your profile, or your watchlist if you want them.
