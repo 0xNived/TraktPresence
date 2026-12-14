@@ -100,8 +100,9 @@ async function toActivity(item: Watching, share: boolean): Promise<Activity | nu
     const end = Number.isFinite(expiry) ? expiry : estimatedEnd > Date.now() ? estimatedEnd : undefined;
     const duration = runtime && runtime > 0 ? `${runtime} min` : "";
     const genres = media.genres?.slice(0, 2).map(g => g.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())).join(" / ");
+    const rating = media.rating && Number.isFinite(media.rating) ? `⭐ ${media.rating.toFixed(1)}` : "";
     const details = media.year ? `${media.title} (${media.year})` : media.title;
-    let state = "";
+    let state = [rating, genres].filter(Boolean).join(" · ");
     const slug = media.ids?.slug;
     const link = slug && /^[\w-]+$/.test(slug) ? `https://trakt.tv/${item.type === "movie" ? "movies" : "shows"}/${slug}` : undefined;
     let target = link;
