@@ -102,7 +102,7 @@ export function Panel() {
                     {artwork?.startsWith("mp:external/") && <img alt="" src={"https://media.discordapp.net/" + artwork.slice(3)} />}
                     <div>
                         <strong>{preview.details}</strong>
-                        <div>{preview.state}</div>
+                        {preview.state && <div>{preview.state}</div>}
                         {preview.timestamps?.start && <Progress start={preview.timestamps.start} end={preview.timestamps.end} />}
                     </div>
                 </div>

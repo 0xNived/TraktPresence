@@ -100,17 +100,15 @@ async function toActivity(item: Watching, share: boolean): Promise<Activity | nu
     const end = Number.isFinite(expiry) ? expiry : estimatedEnd > Date.now() ? estimatedEnd : undefined;
     const duration = runtime && runtime > 0 ? `${runtime} min` : "";
     const genres = media.genres?.slice(0, 2).map(g => g.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())).join(" / ");
-    const rating = media.rating ? `★ ${media.rating.toFixed(1)}/10` : "";
-    const summary = [genres || (item.type === "movie" ? "Movie" : "TV series"), duration, rating].filter(Boolean).join(" · ");
     const details = media.year ? `${media.title} (${media.year})` : media.title;
-    let state = summary;
+    let state = "";
     const slug = media.ids?.slug;
     const link = slug && /^[\w-]+$/.test(slug) ? `https://trakt.tv/${item.type === "movie" ? "movies" : "shows"}/${slug}` : undefined;
     let target = link;
     if (episode) {
         const { season, number, title } = episode;
         const code = `S${String(season).padStart(2, "0")}E${String(number).padStart(2, "0")}`;
-        state = [code, title, duration].filter(Boolean).join(" · ");
+        state = [code, title].filter(Boolean).join(" · ");
         if (link) target = `${link}/seasons/${season}/episodes/${number}`;
     }
     const imdb = media.ids?.imdb;
@@ -129,7 +127,7 @@ async function toActivity(item: Watching, share: boolean): Promise<Activity | nu
         flags: ActivityFlags.INSTANCE,
         status_display_type: ActivityStatusDisplayType.DETAILS,
         details: format(titleFormat, details),
-        state: format(lineFormat, state),
+        state: format(lineFormat, state) || undefined,
         timestamps: progress && start <= Date.now() ? { start, end } : undefined
     };
     if (idle) {
@@ -180,7 +178,7 @@ async function toActivity(item: Watching, share: boolean): Promise<Activity | nu
                 if (asset) cachedArtwork = { url, asset };
             }
             if (cachedArtwork?.url === url)
-                activity.assets = { large_image: cachedArtwork.asset, large_text: summary.slice(0, 128), large_url: target };
+                activity.assets = { large_image: cachedArtwork.asset, large_text: details.slice(0, 128), large_url: target };
         } catch {
             cachedArtwork = undefined;
         }
