@@ -8,6 +8,18 @@ TraktPresence is a user plugin for Vencord and Equicord. It reads your Trakt act
 - Adds a poster or backdrop, playback time, and links to Trakt, your profile, or your watchlist if you want them.
 - Can show your last watched movie, TV episode, or completed season when you're idle, then hide it after a time you choose.
 
+## Preview
+
+<p align="center">
+  <img src="assets/discord-profile-watching.png" alt="Discord profile showing a TraktPresence watching activity" width="720">
+</p>
+
+| Now watching | Last watched |
+| :--: | :--: |
+| <img src="assets/now-watching.png" alt="Movie watching activity with rating and playback progress" width="400"> | <img src="assets/last-watched.png" alt="Last watched movie activity" width="400"> |
+
+Edited previews of the Discord activity cards.
+
 You'll need a source checkout of Vencord or Equicord to build the plugin.
 
 ## Install
