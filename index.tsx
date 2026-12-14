@@ -34,7 +34,7 @@ export const settings = definePluginSettings({
     clientId: {
         hidden: true,
         type: OptionType.STRING,
-        description: "Trakt Client ID from trakt.tv/oauth/applications. Never enter a client secret or token.",
+        description: "Trakt Client ID from developer.trakt.tv/apps. Never enter a client secret or token.",
         default: "",
         onChange: restart
     },
@@ -208,7 +208,8 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 export let request: AbortController | undefined;
 let publishedActivity = "";
 let failedPolls = 0;
-export let snapshot: { message: string; preview: Activity | null; } = { message: "Enable TraktPresence to check your profile.", preview };
+let connected = false;
+export let snapshot: { message: string; preview: Activity | null; connected: boolean; } = { message: "Enable TraktPresence to check your profile.", preview, connected };
 const listeners = new Set<() => void>();
 
 export function subscribe(listener: () => void) {
@@ -217,7 +218,7 @@ export function subscribe(listener: () => void) {
 }
 
 function report(message: string) {
-    snapshot = { message, preview };
+    snapshot = { message, preview, connected };
     listeners.forEach(listener => listener());
 }
 
@@ -245,7 +246,7 @@ async function display() {
     preview = activity;
     publish(share ? activity : null);
     const missing = share && settings.store.artwork !== "off" && !activity?.assets;
-    report(!activity ? "Nothing is playing. Your activity is hidden." : !share ? "Private preview" : missing ? "Sharing without artwork" : "Sharing on Discord");
+    report(!activity ? "Connected to Trakt. Nothing is playing." : !share ? "Private preview" : missing ? "Sharing without artwork" : "Sharing on Discord");
 }
 
 function publish(activity: Activity | null) {
@@ -264,6 +265,7 @@ function clearActivity() {
 }
 
 function reset() {
+    connected = false;
     failedPolls = 0;
     clearTimeout(expireTimer);
     recentHistory = undefined;
@@ -280,6 +282,14 @@ function reset() {
 function restart() {
     if (!running) return;
     reset();
+    if (!/^[a-z0-9_-]+$/i.test(settings.store.username.trim()) || !settings.store.clientId.trim()) {
+        if (settings.store.share) {
+            settings.store.share = false;
+            return;
+        }
+        report("Enter your Trakt username and Client ID to connect.");
+        return;
+    }
     if (settings.store.share) {
         report("Connecting to Trakt…");
         timer = setTimeout(() => void check(), 600);
@@ -316,6 +326,7 @@ export async function check(force = false) {
         });
         let response = await get("watching?extended=full");
         if (request !== controller) return;
+        if (response.ok) connected = true;
         let item: Watching | null = response.ok && response.status !== 204 ? await response.json() : null;
         if (request !== controller) return;
         if (item && Date.parse(item.expires_at ?? "") <= Date.now()) item = null;
@@ -348,6 +359,7 @@ export async function check(force = false) {
             const permanent = [401, 403, 404, 412].includes(response.status);
             if (permanent) {
                 delay = 0;
+                connected = false;
                 clearActivity();
             } else reportFailure(`Trakt returned ${response.status}. Retrying shortly.`);
             if (permanent) report(`Trakt returned ${response.status}. Check your Client ID, username, and profile visibility.`);

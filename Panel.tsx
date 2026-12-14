@@ -58,7 +58,7 @@ function Account() {
             <span>Use your application's Client ID. The Client Secret is not needed.</span>
             <div className="vc-trakt-help-links">
                 <a href="https://developer.trakt.tv/apps" target="_blank" rel="noopener noreferrer">Get a Client ID</a>
-                <a href="https://github.com/0xNived/TraktPresence#getting-started" target="_blank" rel="noopener noreferrer">Setup instructions</a>
+                <a href="https://github.com/0xNived/TraktPresence#install" target="_blank" rel="noopener noreferrer">Setup instructions</a>
             </div>
         </div>
     </section>;
@@ -81,8 +81,11 @@ const tabs = ["Appearance", "Buttons", "Account"] as const;
 
 export function Panel() {
     const options = settings.use();
-    const { message, preview } = React.useSyncExternalStore(subscribe, () => snapshot);
-    const [tab, setTab] = useState<typeof tabs[number]>(options.clientId && options.username ? "Appearance" : "Account");
+    const { message, preview, connected } = React.useSyncExternalStore(subscribe, () => snapshot);
+    const [tab, setTab] = useState<typeof tabs[number]>(connected ? "Appearance" : "Account");
+    useEffect(() => {
+        if (connected) setTab("Appearance");
+    }, [connected]);
     const artwork = preview?.assets?.large_image;
     const hasCustomButton = [options.firstButton, options.secondButton, ...(options.lastWatched ? [options.idleFirst, options.idleSecond] : [])].includes("Custom");
     return <div className="vc-trakt-panel">
@@ -108,7 +111,8 @@ export function Panel() {
         </div>
         <div className="vc-trakt-line">
             <div><strong id="vc-trakt-share">Share on Discord</strong><span>{options.lastWatched ? "Shows your last watch when you are not watching anything." : "Shows what you are watching now."}</span></div>
-            <Switch aria-labelledby="vc-trakt-share" checked={options.share} onChange={v => settings.store.share = v} />
+            <Switch aria-labelledby="vc-trakt-share" checked={options.share} disabled={!options.username.trim() || !options.clientId.trim()}
+                onChange={v => settings.store.share = v} />
         </div>
         <TabBar type="top" look="brand" className="vc-trakt-tabs" selectedItem={tab} onItemSelect={setTab}>
             {tabs.map(name => <TabBar.Item key={name} id={name} className="vc-trakt-tab">{name}</TabBar.Item>)}
