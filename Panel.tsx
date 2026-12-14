@@ -55,7 +55,11 @@ function Account() {
                 <Button variant="secondary" size="iconOnly" type="button" aria-label={visible ? "Hide Client ID" : "Show Client ID"}
                     aria-pressed={visible} onClick={() => setVisible(!visible)}><span className={visible ? "vc-trakt-eye-hidden" : undefined}><EyeIcon width={18} height={18} /></span></Button>
             </div>
-            <span>Use your application's Client ID. Keep the Client Secret private.</span>
+            <span>Use your application's Client ID. The Client Secret is not needed.</span>
+            <div className="vc-trakt-help-links">
+                <a href="https://developer.trakt.tv/apps" target="_blank" rel="noopener noreferrer">Get a Client ID</a>
+                <a href="https://github.com/0xNived/TraktPresence#getting-started" target="_blank" rel="noopener noreferrer">Setup instructions</a>
+            </div>
         </div>
     </section>;
 }

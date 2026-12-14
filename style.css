@@ -106,3 +106,7 @@
     background: currentColor;
     transform: rotate(-45deg);
 }
+
+.vc-trakt-help-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.vc-trakt-help-links a { color: var(--text-link); }
+.vc-trakt-help-links a:hover { text-decoration: underline; }

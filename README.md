@@ -10,7 +10,7 @@ Put this folder in `src/userplugins/traktPresence` in your Vencord or Equicord c
 node --require=./scripts/suppressExperimentalWarnings.js scripts/build/buildWeb.mjs --skip-extension
 ```
 
-Enable **TraktPresence** in the plugin settings. Enter your Trakt username and the Client ID from an app you created on Trakt, then switch on **Share on Discord**. You don't need the Client Secret.
+Enable **TraktPresence** in the plugin settings. Open [Trakt My Apps](https://developer.trakt.tv/apps), create an app, and copy its **Client ID**. Enter that ID and your Trakt username in the plugin, then switch on **Share on Discord**. The Client Secret is not needed.
 
 Use **Refresh** to check Trakt right away. While sharing is on, the plugin checks for something playing every 30 seconds. It checks your watch history every 5 minutes, so a finished title may take a little longer to show up on its own.
 
